@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   Text,
-  ViewPropTypes,
 } from "react-native";
 import PropTypes from "prop-types";
 
@@ -26,12 +25,17 @@ type Props = {
   labelStyle: ?StyleObj,
 };
 class PopoverTooltipItem extends React.PureComponent<Props> {
+  static stylePropType = PropTypes.oneOfType([
+    PropTypes.array,
+    PropTypes.object,
+    PropTypes.number,
+  ]);
   static propTypes = {
     onPress: PropTypes.func.isRequired,
     onPressUserCallback: PropTypes.func.isRequired,
     label: labelPropType.isRequired,
-    containerStyle: ViewPropTypes.style,
-    labelStyle: Text.propTypes.style,
+    containerStyle: PopoverTooltipItem.stylePropType,
+    labelStyle: PopoverTooltipItem.stylePropType,
   };
   static defaultProps = {
     labelStyle: null,

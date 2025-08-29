@@ -10,8 +10,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
-  Text,
-  ViewPropTypes,
 } from "react-native";
 import PropTypes from "prop-types";
 import invariant from "invariant";
@@ -66,6 +64,11 @@ type State = {
   buttonComponentOpacity: number,
 };
 class PopoverTooltip extends React.PureComponent<Props, State> {
+  static stylePropType = PropTypes.oneOfType([
+    PropTypes.array,
+    PropTypes.object,
+    PropTypes.number,
+  ]);
   static propTypes = {
     buttonComponent: PropTypes.node.isRequired,
     buttonComponentExpandRatio: PropTypes.number,
@@ -75,12 +78,12 @@ class PopoverTooltip extends React.PureComponent<Props, State> {
         onPress: PropTypes.func.isRequired,
       })
     ).isRequired,
-    componentWrapperStyle: ViewPropTypes.style,
-    overlayStyle: ViewPropTypes.style,
-    tooltipContainerStyle: ViewPropTypes.style,
-    labelContainerStyle: ViewPropTypes.style,
+    componentWrapperStyle: PopoverTooltip.stylePropType,
+    overlayStyle: PopoverTooltip.stylePropType,
+    tooltipContainerStyle: PopoverTooltip.stylePropType,
+    labelContainerStyle: PopoverTooltip.stylePropType,
     labelSeparatorColor: PropTypes.string,
-    labelStyle: Text.propTypes.style,
+    labelStyle: PopoverTooltip.stylePropType,
     setBelow: PropTypes.bool,
     animationType: PropTypes.oneOf(["timing", "spring"]),
     onRequestClose: PropTypes.func,
@@ -89,7 +92,7 @@ class PopoverTooltip extends React.PureComponent<Props, State> {
     onOpenTooltipMenu: PropTypes.func,
     onCloseTooltipMenu: PropTypes.func,
     onPress: PropTypes.func,
-    componentContainerStyle: ViewPropTypes.style,
+    componentContainerStyle: PopoverTooltip.stylePropType,
     timingConfig: PropTypes.object,
     springConfig: PropTypes.object,
     opacityChangeDuration: PropTypes.number,
